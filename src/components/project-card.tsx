@@ -1,6 +1,7 @@
 import { ArrowUpRight, Code } from "lucide-react"
 
 import { LinkButton } from "@/components/link-button"
+import { Planet } from "@/components/planet"
 import { Badge } from "@/components/ui/badge"
 import {
   Card,
@@ -24,8 +25,9 @@ export function ProjectCard({ project }: { project: Project }) {
   )
 
   return (
-    <Card className="h-full">
+    <Card className="project-card h-full">
       <CardHeader>
+        <Planet planet={project.planet} className="mt-1 mb-3 ml-1 size-9" />
         <CardTitle>
           <h3>{project.name}</h3>
         </CardTitle>
@@ -52,8 +54,11 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
       </CardContent>
-      {(project.repo || project.live) && (
-        <CardFooter className="gap-2">
+      {(project.repo || project.live || project.status) && (
+        <CardFooter className="min-h-15 gap-2">
+          {project.status && !project.live && (
+            <p className="text-xs text-muted-foreground">{project.status}</p>
+          )}
           {project.live && (
             <LinkButton
               href={project.live}

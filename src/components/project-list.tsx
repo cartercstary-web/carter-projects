@@ -75,7 +75,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
       {visible.length > 0 ? (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((project) => (
-            <li key={project.name}>
+            <li key={project.id} id={project.id} className="project">
               <ProjectCard project={project} />
             </li>
           ))}
