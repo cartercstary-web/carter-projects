@@ -44,7 +44,7 @@ export const projects: Project[] = [
     description: "An original 3D sci-fi comedy shooter with talking alien guns.",
     language: "JavaScript",
     tags: ["Game", "Three.js"],
-    status: "Not public yet",
+    live: "https://high-on-life-carter.vercel.app",
     updated: "2026-12-26",
     planet: { color: "#8fcf6a", ringed: true },
   },
